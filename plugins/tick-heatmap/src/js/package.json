@@ -1,7 +1,7 @@
 {
   "name": "@deephaven/js-plugin-tick-heatmap",
   "version": "0.1.0",
-  "description": "Deephaven plugin that adds a tick heatmap and a Tick Inspector to every grid",
+  "description": "Deephaven plugin that adds a tick heatmap to every grid",
   "keywords": [
     "Deephaven",
     "plugin",
@@ -25,6 +25,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@deephaven/components": "^1.30.0",
     "@deephaven/dashboard": "^1.30.0",
     "@deephaven/icons": "^1.2.0",
     "@deephaven/iris-grid": "^1.30.0",

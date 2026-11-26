@@ -6,8 +6,8 @@ import {
 } from './TickHeatmapMiddleware';
 
 /**
- * Adds a tick heatmap and a Tick Inspector page to every grid, without the table
- * opting in. Toggle it from Table Options.
+ * Adds a Tick Heatmap page to the Table Options of every grid, without the table
+ * opting in.
  */
 export const TickHeatmapPlugin: WidgetMiddlewarePlugin<DhType.Table> = {
   name: '@deephaven/js-plugin-tick-heatmap',

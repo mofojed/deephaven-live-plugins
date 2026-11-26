@@ -1,104 +1,74 @@
-.tick-inspector {
+/* Layout follows the built-in Table Options pages (section-title, form-group, text-muted). */
+.tick-heatmap-page {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 8px 12px 16px;
-  font-size: 12px;
+  padding: 0 0.5rem 1rem;
 }
 
-.tick-inspector h6 {
-  margin: 0 0 6px;
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  opacity: 0.8;
-}
-
-.tick-inspector .tick-row {
+.tick-heatmap-page .tick-enable {
   display: flex;
-  gap: 6px;
   align-items: center;
-  margin: 3px 0;
+  justify-content: space-between;
+  padding: 1rem 0 0.5rem;
+  font-weight: 500;
 }
 
-.tick-inspector .tick-row label {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-  margin-right: 10px;
+.tick-heatmap-page .tick-enable label {
+  margin: 0;
 }
 
-.tick-inspector .tick-slider {
-  flex-direction: column;
-  align-items: stretch;
+.tick-heatmap-page .section-title {
+  padding-bottom: 0.5rem;
 }
 
-.tick-inspector .tick-muted {
-  margin: 2px 0;
-  opacity: 0.65;
+.tick-heatmap-page p {
+  margin-bottom: 0.5rem;
 }
 
-.tick-inspector .tick-keys summary {
-  cursor: pointer;
-}
-
-.tick-inspector .tick-filter {
-  width: 100%;
-  margin: 4px 0;
-  padding: 2px 6px;
-  color: inherit;
-  background: var(--dh-color-surface-bg);
-  border: 1px solid var(--dh-color-border);
-  border-radius: 4px;
-}
-
-.tick-inspector .tick-key-list {
+.tick-heatmap-page .tick-key-list {
   max-height: 160px;
+  margin-top: 0.5rem;
   overflow: auto;
 }
 
-.tick-inspector .tick-stats {
+.tick-heatmap-page .tick-stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  gap: 0.25rem;
 }
 
-.tick-inspector .tick-stats div {
+.tick-heatmap-page .tick-stats div {
   display: flex;
   flex-direction: column;
-  padding: 4px 6px;
+  padding: 0.25rem 0.5rem;
   background: var(--dh-color-surface-bg);
   border-radius: 4px;
 }
 
-.tick-inspector .tick-stats strong {
+.tick-heatmap-page .tick-stats strong {
   font-size: 14px;
 }
 
-.tick-inspector .tick-stats span {
-  opacity: 0.65;
-}
-
-.tick-inspector .tick-bars {
+.tick-heatmap-page .tick-bars {
   display: flex;
   gap: 1px;
   align-items: flex-end;
   height: 40px;
-  margin-top: 8px;
+  margin: 0.5rem 0 0.25rem;
 }
 
-.tick-inspector .tick-bars span {
+.tick-heatmap-page .tick-bars span {
   flex: 1;
   background: var(--dh-color-accent);
   border-radius: 1px;
 }
 
-.tick-inspector .tick-columns {
+.tick-heatmap-page .tick-columns {
   width: 100%;
   border-collapse: collapse;
 }
 
-.tick-inspector .tick-columns th {
+.tick-heatmap-page .tick-columns th {
   max-width: 110px;
   padding: 2px 6px 2px 0;
   overflow: hidden;
@@ -108,17 +78,17 @@
   text-overflow: ellipsis;
 }
 
-.tick-inspector .tick-columns td {
+.tick-heatmap-page .tick-columns td {
   padding: 2px 4px;
   white-space: nowrap;
   text-align: right;
 }
 
-.tick-inspector .tick-bar-cell {
+.tick-heatmap-page .tick-bar-cell {
   width: 40%;
 }
 
-.tick-inspector .tick-bar-cell span {
+.tick-heatmap-page .tick-bar-cell span {
   display: block;
   height: 8px;
   min-width: 1px;
@@ -126,7 +96,7 @@
   border-radius: 2px;
 }
 
-.tick-inspector .tick-actions {
-  display: flex;
-  gap: 8px;
+.tick-heatmap-page .section-footer {
+  gap: 0.5rem;
+  margin-top: 1rem;
 }

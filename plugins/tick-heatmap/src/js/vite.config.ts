@@ -19,6 +19,7 @@ export default defineConfig(({ mode }) => ({
       external: [
         'react',
         'react-dom',
+        '@deephaven/components',
         '@deephaven/dashboard',
         '@deephaven/icons',
         '@deephaven/iris-grid',

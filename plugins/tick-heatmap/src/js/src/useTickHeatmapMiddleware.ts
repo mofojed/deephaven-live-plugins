@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { vsFlame, vsPulse } from '@deephaven/icons';
+import { vsFlame } from '@deephaven/icons';
 import type {
   IrisGridModel,
   IrisGridModelTransform,
@@ -9,11 +9,9 @@ import type {
 } from '@deephaven/iris-grid';
 import { installHeatmap } from './installHeatmap';
 import { TickTracker, type TickSettings } from './TickTracker';
-import { TickInspectorPage } from './TickInspectorPage';
+import { TickHeatmapPage } from './TickHeatmapPage';
 
-export const TOGGLE_ITEM_TYPE: PluginOptionKey = 'plugin:tick-heatmap:toggle';
-export const INSPECTOR_ITEM_TYPE: PluginOptionKey =
-  'plugin:tick-heatmap:inspector';
+export const HEATMAP_ITEM_TYPE: PluginOptionKey = 'plugin:tick-heatmap:page';
 
 export interface TickHeatmapMiddlewareParams {
   transformModel: IrisGridModelTransform | undefined;
@@ -27,33 +25,25 @@ export interface TickHeatmapMiddleware {
   transformTableOptions: TableOptionsTransform;
 }
 
-/** Build the Table Options items for the heatmap toggle and the inspector page. */
+/**
+ * Build the Table Options transform that adds the Tick Heatmap item. The item opens
+ * a page with the on/off switch and settings, and shows "On" while enabled.
+ */
 export function makeTableOptionsTransform(
   upstream: TableOptionsTransform | undefined,
-  enabled: boolean,
-  toggle: () => void
+  enabled: boolean
 ): TableOptionsTransform {
   return defaults => {
     const base = upstream != null ? upstream(defaults) : defaults;
-    const items: OptionItem[] = [
-      {
-        type: TOGGLE_ITEM_TYPE,
-        title: 'Tick Heatmap',
-        icon: vsFlame,
-        isOn: enabled,
-        onChange: toggle,
-        order: 1050,
-      },
-      {
-        type: INSPECTOR_ITEM_TYPE,
-        title: 'Tick Inspector',
-        subtitle: 'Update rates and heatmap settings',
-        icon: vsPulse,
-        order: 1060,
-        configPage: TickInspectorPage,
-      },
-    ];
-    return [...base, ...items];
+    const item: OptionItem = {
+      type: HEATMAP_ITEM_TYPE,
+      title: 'Tick Heatmap',
+      subtitle: enabled ? 'On' : undefined,
+      icon: vsFlame,
+      order: 1050,
+      configPage: TickHeatmapPage,
+    };
+    return [...base, item];
   };
 }
 
@@ -107,11 +97,8 @@ export function useTickHeatmapMiddleware({
   );
 
   const transformTableOptions = useMemo(
-    () =>
-      makeTableOptionsTransform(upstreamTableOptions, enabled, () =>
-        tracker.setSettings({ enabled: !tracker.settings.enabled })
-      ),
-    [upstreamTableOptions, enabled, tracker]
+    () => makeTableOptionsTransform(upstreamTableOptions, enabled),
+    [upstreamTableOptions, enabled]
   );
 
   return { transformModel, transformTableOptions };

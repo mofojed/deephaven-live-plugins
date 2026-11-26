@@ -1,16 +1,16 @@
 # Deephaven JS Plugin: Tick Heatmap
 
-See how your data is ticking, not just what it is. This middleware plugin adds two entries to the **Table Options** menu of every grid, with no changes to your queries:
+See how your data is ticking, not just what it is. This middleware plugin adds a **Tick Heatmap** item to the **Table Options** menu of every grid, with no changes to your queries.
 
-- **Tick Heatmap** toggles an overlay that tints cells as they change and fades them out. Numbers that tick up flash green and numbers that tick down flash red. Other changes flash yellow.
-- **Tick Inspector** opens a page with:
-  - Heatmap settings: highlight changed cells or whole rows, up/down coloring, and fade time (0.25–10s).
-  - Row identity: by default rows are identified by position. Pick key columns (for example `Sym`) so highlights follow rows as they move, re-sort or insert above.
-  - Table activity: table size, rows added and removed per second, and updates per second for the whole table, with a 60-second history. This comes from a lightweight subscription to the table's row set only (no column data), opened only while the page is shown.
-  - Visible columns: how often each on-screen column changes, and when it last changed. A column that stops changing points at a stuck feed, and a hot column stands out immediately.
-  - Pause and Reset.
+Open it and turn on **Highlight changes** to tint cells as they change and fade them out. Numbers that tick up flash green and numbers that tick down flash red. Other changes flash yellow. While the heatmap is on, the menu item shows **On**, and the page shows:
 
-![Tick heatmap and inspector](./docs/tick-heatmap.png)
+- **Highlight:** changed cells or whole rows, up/down coloring, and how long a change stays visible (0.25–10s).
+- **Row identity:** by default rows are identified by position. Pick key columns (for example `Sym`) so highlights follow rows as they move, re-sort or insert above.
+- **Table activity:** table size, rows added and removed per second, and updates per second for the whole table, with a 60-second history. This comes from a lightweight subscription to the table's row set only (no column data), opened only while the page is shown.
+- **Visible columns:** how often each on-screen column changes, and when it last changed. A column that stops changing points at a stuck feed, and a hot column stands out immediately.
+- **Pause** and **Reset**.
+
+![Tick heatmap page](./docs/tick-heatmap.png)
 
 Settings are saved with the panel, so a dashboard reloads with the heatmap still on.
 
@@ -18,7 +18,7 @@ The heatmap works on table panels opened from the console or the **Panels** menu
 
 ## Examples
 
-The plugin has no Python API. Create any ticking table, open it, then use **Table Options (☰) → Tick Heatmap** and **Tick Inspector**. These tables each show a different part of the plugin.
+The plugin has no Python API. Create any ticking table, open it, then use **Table Options (☰) → Tick Heatmap** and turn on **Highlight changes**. These tables each show a different part of the plugin.
 
 ### Prices that tick up and down
 
@@ -42,11 +42,11 @@ quotes = (
 )
 ```
 
-Try **Whole rows** in the inspector to highlight the entire row on any change, and the fade slider to make flashes linger (up to 10s) on a slower table.
+Try **Whole rows** on the Tick Heatmap page to highlight the entire row on any change, and the fade slider to make flashes linger (up to 10s) on a slower table.
 
 ### Rows that move around
 
-Sorting by price makes rows jump up and down the grid. Rows are identified by position by default, so a moved row shows as changed cells. Open **Row identity** in the inspector and check `Sym`: highlights now follow each symbol, and only real value changes flash.
+Sorting by price makes rows jump up and down the grid. Rows are identified by position by default, so a moved row shows as changed cells. Under **Row identity**, check `Sym`: highlights now follow each symbol, and only real value changes flash.
 
 ```python
 leaderboard = quotes.sort_descending("Bid")
@@ -54,7 +54,7 @@ leaderboard = quotes.sort_descending("Bid")
 
 ### Spotting a stuck feed
 
-The inspector's **Visible columns** section shows how often each on-screen column changes and when it last did. Here `Venue1` ticks steadily, while `Venue2` alternates between 30 seconds of ticking and 30 seconds of silence. About 10 seconds into each quiet spell, `Venue2` drops to `0/s` and its "last change" time keeps growing, until it recovers.
+The **Visible columns** section shows how often each on-screen column changes and when it last did. Here `Venue1` ticks steadily, while `Venue2` alternates between 30 seconds of ticking and 30 seconds of silence. About 10 seconds into each quiet spell, `Venue2` drops to `0/s` and its "last change" time keeps growing, until it recovers.
 
 ```python
 venues = (
@@ -157,7 +157,7 @@ export function quietColumns(
 }
 ```
 
-`columnRates` covers columns that changed at least once since the tracker was installed, busiest first. `tableRate` reports rows added and removed per second, from updates recorded with `recordTableUpdate` (the Tick Inspector records them while it's open).
+`columnRates` covers columns that changed at least once since the tracker was installed, busiest first. `tableRate` reports rows added and removed per second, from updates recorded with `recordTableUpdate` (the Tick Heatmap page records them while it's open and the heatmap is on).
 
 ### Settings
 
@@ -174,7 +174,7 @@ export function quietColumns(
 The plugin is a `WidgetMiddlewarePlugin` for `Table` widgets, on both the panel path (`IrisGridPanel`) and the widget path (`GridWidgetPlugin`). It:
 
 1. Injects a `transformModel` that installs a tracker on the grid's model. The tracker diffs each viewport update against the previous one, and overrides `backgroundColorForCell` on the model to draw the heat. It composes with any upstream `transformModel`.
-2. Injects a `transformTableOptions` that adds the toggle and the inspector page, composing with any upstream transform.
+2. Injects a `transformTableOptions` that adds the Tick Heatmap page, composing with any upstream transform.
 
 Only the rows in the viewport are compared, so the heatmap's cost does not depend on table size.
 

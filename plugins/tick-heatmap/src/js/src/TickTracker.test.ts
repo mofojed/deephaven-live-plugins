@@ -7,11 +7,10 @@ import {
 import { heatFill, parseColor, FALLBACK_COLORS } from './colors';
 import {
   makeTableOptionsTransform,
-  TOGGLE_ITEM_TYPE,
-  INSPECTOR_ITEM_TYPE,
+  HEATMAP_ITEM_TYPE,
 } from './useTickHeatmapMiddleware';
 
-jest.mock('./TickInspectorPage', () => ({ TickInspectorPage: () => null }));
+jest.mock('./TickHeatmapPage', () => ({ TickHeatmapPage: () => null }));
 
 function viewport(offset: number, rows: unknown[][]): ViewportLike {
   return {
@@ -194,22 +193,28 @@ describe('colors', () => {
 });
 
 describe('makeTableOptionsTransform', () => {
-  it('composes with upstream items and adds a toggle and a page', () => {
-    const toggle = jest.fn();
+  it('composes with upstream items and adds one page item', () => {
     const upstream = jest.fn(items => items.slice(1));
-    const transform = makeTableOptionsTransform(upstream, true, toggle);
-    const result = transform([
+    const result = makeTableOptionsTransform(
+      upstream,
+      false
+    )([
       { type: 'plugin:x:a', title: 'A' },
       { type: 'plugin:x:b', title: 'B' },
     ]);
     expect(result.map(item => item.type)).toEqual([
       'plugin:x:b',
-      TOGGLE_ITEM_TYPE,
-      INSPECTOR_ITEM_TYPE,
+      HEATMAP_ITEM_TYPE,
     ]);
-    expect(result[1].isOn).toBe(true);
-    result[1].onChange?.();
-    expect(toggle).toHaveBeenCalled();
-    expect(result[2].configPage).toBeDefined();
+    // A page item, not a menu switch, and no subtitle while off.
+    expect(result[1]).toMatchObject({ title: 'Tick Heatmap' });
+    expect(result[1].isOn).toBeUndefined();
+    expect(result[1].subtitle).toBeUndefined();
+    expect(result[1].configPage).toBeDefined();
+  });
+
+  it('shows that the heatmap is on', () => {
+    const [item] = makeTableOptionsTransform(undefined, true)([]);
+    expect(item.subtitle).toBe('On');
   });
 });
