@@ -65,6 +65,11 @@ export function installHeatmap(
   colors: HeatColors = resolveColors()
 ): () => void {
   const target = model as unknown as Record<string, unknown>;
+  // An override another middleware already defined on this model, so we chain to it.
+  const previousBackground = Object.getOwnPropertyDescriptor(
+    target,
+    'backgroundColorForCell'
+  );
   const fallbackBackground =
     model.backgroundColorForCell as BackgroundColorForCell;
   let keyIndices = columnIndices(model, tracker.settings.keyColumns);
@@ -117,10 +122,13 @@ export function installHeatmap(
     theme: Parameters<BackgroundColorForCell>[2]
   ): string | null {
     const inner = (model as unknown as { model?: IrisGridModel }).model;
-    const base =
-      inner != null && inner !== model
-        ? inner.backgroundColorForCell
-        : fallbackBackground;
+    let base = previousBackground?.value as BackgroundColorForCell | undefined;
+    if (base == null) {
+      base =
+        inner != null && inner !== model
+          ? inner.backgroundColorForCell
+          : fallbackBackground;
+    }
     const baseColor = base?.call(model, x, y, theme) ?? null;
     if (!tracker.settings.enabled) {
       return baseColor;
@@ -164,7 +172,15 @@ export function installHeatmap(
     }
     // eslint-disable-next-line no-param-reassign
     tracker.requestRepaint = null;
-    delete target.backgroundColorForCell;
+    if (previousBackground != null) {
+      Object.defineProperty(
+        target,
+        'backgroundColorForCell',
+        previousBackground
+      );
+    } else {
+      delete target.backgroundColorForCell;
+    }
     delete target[TRACKER_PROPERTY];
   };
 }

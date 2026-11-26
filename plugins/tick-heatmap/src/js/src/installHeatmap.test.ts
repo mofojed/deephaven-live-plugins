@@ -81,6 +81,29 @@ describe('installHeatmap', () => {
     expect(inner.backgroundColorForCell).toHaveBeenCalled();
   });
 
+  it('chains to an override another middleware installed, and restores it', () => {
+    const { model, tick } = makeModel();
+    const earlier = jest.fn(() => 'earlier');
+    Object.defineProperty(model, 'backgroundColorForCell', {
+      configurable: true,
+      writable: true,
+      value: earlier,
+    });
+    const tracker = new TickTracker({ enabled: true, decayMs: 1000 });
+    const uninstall = installHeatmap(
+      model as unknown as IrisGridModel,
+      tracker,
+      FALLBACK_COLORS
+    );
+    tick([['A', 1]]);
+    tick([['A', 2]]);
+
+    expect(model.backgroundColorForCell(0, 0, {} as never)).toBe('earlier');
+    expect(model.backgroundColorForCell(1, 0, {} as never)).toMatch(/^rgba/);
+    uninstall();
+    expect(model.backgroundColorForCell).toBe(earlier);
+  });
+
   it('repaints while changes fade, then stops', () => {
     const { model, tick } = makeModel();
     const tracker = new TickTracker({ enabled: true, decayMs: 200 });
