@@ -1,0 +1,45 @@
+{
+  "name": "@deephaven/js-plugin-tick-heatmap",
+  "version": "0.1.0",
+  "description": "Deephaven plugin that adds a tick heatmap and a Tick Inspector to every grid",
+  "keywords": [
+    "Deephaven",
+    "plugin",
+    "deephaven-js-plugin",
+    "middleware",
+    "heatmap"
+  ],
+  "author": "Deephaven Data Labs LLC",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deephaven/deephaven-plugins",
+    "directory": "plugins/tick-heatmap"
+  },
+  "main": "dist/index.js",
+  "files": [
+    "dist/index.js"
+  ],
+  "scripts": {
+    "start": "vite build --watch",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@deephaven/dashboard": "^1.30.0",
+    "@deephaven/icons": "^1.2.0",
+    "@deephaven/iris-grid": "^1.30.0",
+    "@deephaven/jsapi-types": "^1.0.0-dev0.39.6",
+    "@deephaven/log": "^1.8.0",
+    "@deephaven/plugin": "^1.30.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "react": "^18.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,315 @@
+.dh-query-graph {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  font-size: 12px;
+  color: var(--dh-color-fg);
+  background: var(--dh-color-content-bg);
+}
+
+.dh-query-graph .qg-toolbar {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--dh-color-hr, var(--dh-color-border));
+}
+
+.dh-query-graph .qg-segmented {
+  display: flex;
+}
+
+.dh-query-graph .qg-segmented .qg-button:first-child {
+  border-radius: 4px 0 0 4px;
+}
+
+.dh-query-graph .qg-segmented .qg-button:last-child {
+  border-radius: 0 4px 4px 0;
+  border-left: none;
+}
+
+.dh-query-graph .qg-button {
+  padding: 2px 10px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid var(--dh-color-border);
+  border-radius: 4px;
+}
+
+.dh-query-graph .qg-button:hover {
+  background: var(--dh-color-accent-hover-bg, rgba(127, 127, 127, 0.2));
+  color: var(--dh-color-accent-contrast, inherit);
+}
+
+.dh-query-graph .qg-button.active {
+  color: var(--dh-color-accent-contrast);
+  background: var(--dh-color-accent-bg);
+  border-color: var(--dh-color-accent-bg);
+}
+
+.dh-query-graph .qg-search {
+  width: 200px;
+  padding: 2px 6px;
+  color: inherit;
+  font: inherit;
+  background: var(--dh-color-surface-bg);
+  border: 1px solid var(--dh-color-border);
+  border-radius: 4px;
+}
+
+.dh-query-graph .qg-summary {
+  margin-left: auto;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.dh-query-graph .qg-banner {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 4px 8px;
+}
+
+.dh-query-graph .qg-banner ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.dh-query-graph .qg-warning {
+  color: var(--dh-color-notice-contrast);
+  background: var(--dh-color-notice-bg);
+}
+
+.dh-query-graph .qg-error {
+  color: var(--dh-color-negative-contrast);
+  background: var(--dh-color-negative-bg);
+}
+
+.dh-query-graph .qg-main {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.dh-query-graph .qg-empty {
+  margin: auto;
+  opacity: 0.7;
+}
+
+.dh-query-graph .qg-canvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dh-query-graph .qg-canvas:active {
+  cursor: grabbing;
+}
+
+.dh-query-graph .qg-zoom {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.dh-query-graph .qg-edge {
+  fill: none;
+  stroke: var(--dh-color-border);
+  stroke-width: 1.5;
+}
+
+.dh-query-graph .qg-edge.active {
+  stroke: var(--dh-color-accent);
+  stroke-dasharray: 6 4;
+  animation: qg-flow 0.6s linear infinite;
+}
+
+.dh-query-graph .qg-edge.related {
+  stroke-width: 3;
+}
+
+.dh-query-graph .qg-arrow {
+  fill: var(--dh-color-border);
+}
+
+@keyframes qg-flow {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+.dh-query-graph .qg-node {
+  cursor: pointer;
+}
+
+.dh-query-graph .qg-node rect:first-of-type {
+  fill: var(--dh-color-surface-bg);
+  stroke: var(--dh-color-border);
+  stroke-width: 2;
+}
+
+.dh-query-graph .qg-node.qg-kind-source rect:first-of-type,
+.dh-query-graph .qg-node.qg-kind-table rect:first-of-type {
+  stroke-dasharray: 4 2;
+}
+
+.dh-query-graph .qg-node.qg-kind-unknown rect:first-of-type {
+  stroke-dasharray: 2 3;
+}
+
+.dh-query-graph .qg-node.idle {
+  opacity: 0.6;
+}
+
+.dh-query-graph .qg-node.faded,
+.dh-query-graph .qg-node.dim {
+  opacity: 0.25;
+}
+
+.dh-query-graph .qg-node.selected rect:first-of-type {
+  stroke: var(--dh-color-accent) !important;
+  stroke-width: 3;
+}
+
+.dh-query-graph .qg-node text {
+  font-family: inherit;
+  fill: var(--dh-color-fg);
+}
+
+.dh-query-graph .qg-node .qg-title {
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.dh-query-graph .qg-node .qg-name {
+  fill: var(--dh-color-accent);
+}
+
+.dh-query-graph .qg-node .qg-size {
+  font-size: 11px;
+  text-anchor: end;
+  opacity: 0.7;
+}
+
+.dh-query-graph .qg-node .qg-sub {
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.dh-query-graph .qg-node .qg-stats {
+  font-size: 11px;
+}
+
+.dh-query-graph .qg-tick {
+  fill: var(--dh-color-visual-green);
+  animation: qg-pulse 0.9s ease-out forwards;
+}
+
+@keyframes qg-pulse {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.15;
+  }
+}
+
+.dh-query-graph .qg-details {
+  flex: none;
+  width: 320px;
+  padding: 8px 10px;
+  overflow: auto;
+  border-left: 1px solid var(--dh-color-hr, var(--dh-color-border));
+}
+
+.dh-query-graph .qg-details-header {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.dh-query-graph .qg-details-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.dh-query-graph .qg-details h4 {
+  margin: 12px 0 4px;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.dh-query-graph .qg-muted {
+  opacity: 0.7;
+}
+
+.dh-query-graph .qg-open {
+  margin: 4px 6px 4px 0;
+}
+
+.dh-query-graph .qg-description {
+  margin: 6px 0;
+  padding: 6px;
+  color: var(--dh-color-fg);
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--dh-color-surface-bg);
+  border-radius: 4px;
+}
+
+.dh-query-graph .qg-stats-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dh-query-graph .qg-stats-table th {
+  padding: 2px 8px 2px 0;
+  font-weight: normal;
+  text-align: left;
+  opacity: 0.7;
+}
+
+.dh-query-graph .qg-stats-table td {
+  text-align: right;
+}
+
+.dh-query-graph .qg-link {
+  display: block;
+  width: 100%;
+  padding: 2px 0;
+  overflow: hidden;
+  color: var(--dh-color-accent);
+  font: inherit;
+  white-space: nowrap;
+  text-align: left;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.dh-query-graph .qg-sparkline-line {
+  fill: none;
+  stroke: var(--dh-color-accent);
+  stroke-width: 1.5;
+}
+
+.dh-query-graph .qg-sparkline-area {
+  fill: var(--dh-color-accent);
+  opacity: 0.15;
+}
