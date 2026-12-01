@@ -2,7 +2,7 @@
 
 A live map of how your tables derive from each other, and what each step costs.
 
-![Query graph](./docs/query-graph.png)
+![Query graph](https://raw.githubusercontent.com/mofojed/deephaven-live-plugins/main/plugins/query-graph/docs/query-graph.png)
 
 - Nodes are update graph operations (`where`, `update`, `aggBy`, `naturalJoin`, time tables, ...). Named tables are labeled with their variable names.
 - Edges show lineage. Edges out of operations that ticked in the last interval are animated.

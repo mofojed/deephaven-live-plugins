@@ -1,0 +1,15 @@
+node_modules
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+.venv/
+.tox/
+tsconfig.tsbuildinfo
+.eslintcache
+.jest-cache
+coverage/
+junit.xml
+__pycache__/
+*.py[cod]

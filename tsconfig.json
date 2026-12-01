@@ -1,0 +1,15 @@
+{
+  "extends": "@deephaven/tsconfig",
+  "compilerOptions": {
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "baseUrl": "."
+  },
+  "include": [
+    "plugins/**/**.ts",
+    "plugins/**/**.tsx",
+    "plugins/**/**.js",
+    "plugins/**/**.jsx"
+  ],
+  "exclude": ["**/node_modules", "plugins/*/src/js/dist/**/*"]
+}

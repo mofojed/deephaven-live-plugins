@@ -1,0 +1,71 @@
+# Publishes one plugin to PyPI when its tag is pushed, e.g. query-graph-v0.1.0.
+# Create tags with tools/release.sh.
+name: Release
+
+on:
+  push:
+    tags: ['*-v[0-9]*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    outputs:
+      plugin: ${{ steps.tag.outputs.plugin }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the plugin version
+        id: tag
+        run: |
+          tag="$GITHUB_REF_NAME"
+          plugin="${tag%-v*}"
+          version="${tag##*-v}"
+          cfg="plugins/$plugin/setup.cfg"
+          if [[ ! -f "$cfg" ]]; then
+            echo "::error::Tag $tag does not match a plugin ($cfg not found)"
+            exit 1
+          fi
+          declared=$(sed -n 's/^version = //p' "$cfg")
+          if [[ "$declared" != "$version" ]]; then
+            echo "::error::Tag version $version does not match $cfg version $declared"
+            exit 1
+          fi
+          echo "plugin=$plugin" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    uses: ./.github/workflows/build-wheel.yml
+    with:
+      plugin: ${{ needs.check.outputs.plugin }}
+
+  publish:
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    environment:
+      name: pypi
+      url: https://pypi.org/p/deephaven-plugin-${{ needs.check.outputs.plugin }}
+    permissions:
+      id-token: write # PyPI trusted publishing
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-${{ needs.check.outputs.plugin }}
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+
+  github-release:
+    needs: [check, publish]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-${{ needs.check.outputs.plugin }}
+          path: dist/
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes

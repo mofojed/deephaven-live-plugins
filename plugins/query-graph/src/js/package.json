@@ -1,6 +1,7 @@
 {
   "name": "@deephaven/js-plugin-query-graph",
   "version": "0.1.0",
+  "private": true,
   "description": "Deephaven Query Graph plugin - a live map of table lineage and update cost",
   "keywords": [
     "Deephaven",
@@ -9,18 +10,18 @@
     "performance",
     "lineage"
   ],
-  "author": "Deephaven Data Labs LLC",
+  "author": "Mike Bender",
   "license": "Apache-2.0",
   "main": "dist/index.js",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/deephaven/deephaven-plugins",
-    "directory": "plugins/query-graph"
+    "url": "git+https://github.com/mofojed/deephaven-live-plugins",
+    "directory": "plugins/query-graph/src/js"
   },
   "bugs": {
-    "url": "https://github.com/deephaven/deephaven-plugins/issues"
+    "url": "https://github.com/mofojed/deephaven-live-plugins/issues"
   },
-  "homepage": "https://github.com/deephaven/deephaven-plugins/tree/main/plugins/query-graph",
+  "homepage": "https://github.com/mofojed/deephaven-live-plugins/tree/main/plugins/query-graph",
   "scripts": {
     "start": "vite build --watch",
     "build": "vite build"
@@ -42,9 +43,6 @@
     "@deephaven/jsapi-types": "^1.0.0-dev0.39.6",
     "@deephaven/log": "^1.8.0",
     "@deephaven/plugin": "^1.30.0"
-  },
-  "publishConfig": {
-    "access": "public"
   },
   "files": [
     "dist/index.js"

@@ -1,4 +1,4 @@
-# Deephaven JS Plugin: Tick Heatmap
+# Deephaven Plugin Tick Heatmap
 
 See how your data is ticking, not just what it is. This middleware plugin adds a **Tick Heatmap** item to the **Table Options** menu of every grid, with no changes to your queries.
 
@@ -10,9 +10,19 @@ Open it and turn on **Highlight changes** to tint cells as they change and fade 
 - **Visible columns:** how often each on-screen column changes, and when it last changed. A column that stops changing points at a stuck feed, and a hot column stands out immediately.
 - **Pause** and **Reset**.
 
-![Tick heatmap page](./docs/tick-heatmap.png)
+![Tick heatmap page](https://raw.githubusercontent.com/mofojed/deephaven-live-plugins/main/plugins/tick-heatmap/docs/tick-heatmap.png)
 
 Settings are saved with the panel, so a dashboard reloads with the heatmap still on.
+
+## Installation
+
+```sh
+pip install deephaven-plugin-tick-heatmap
+```
+
+Restart the server after installing. The package only serves the JS plugin to the web UI, so there is nothing to import in Python.
+
+## Where it works
 
 The heatmap works on table panels opened from the console or the **Panels** menu, and on table widgets embedded with `/iframe/widget`. It does not attach to `deephaven.ui` `ui.table` components, which render their own grid.
 
@@ -91,7 +101,7 @@ tape = (
 
 ## Using it from your own JS code
 
-The tracker and installer are exported, so other plugins and apps can reuse them.
+The tracker and installer are exported, so other plugins and apps can reuse them. The JS package is not published to npm, so to use these today, build it from [source](https://github.com/mofojed/deephaven-live-plugins/tree/main/plugins/tick-heatmap/src/js).
 
 ### Add a heatmap to any grid
 
@@ -180,9 +190,4 @@ Only the rows in the viewport are compared, so the heatmap's cost does not depen
 
 ## Build
 
-```sh
-npm install
-npm run build
-```
-
-The bundle is emitted at `dist/index.js`. The plugin is registered in `plugins/manifest.json`, so the deephaven-plugins dev server serves it.
+See [Development](https://github.com/mofojed/deephaven-live-plugins#development) in the repository README.
